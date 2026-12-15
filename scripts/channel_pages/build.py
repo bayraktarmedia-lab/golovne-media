@@ -59,6 +59,23 @@ def stats(handle):
     }
 
 
+def ch_avatar(handle):
+    """Поточна аватарка каналу з t.me (og:image) → public/kanaly/av/<handle>.jpg; перезапис лише якщо змінилась."""
+    dst = OUT / "av" / f"{handle}.jpg"
+    try:
+        req = urllib.request.Request(f"https://t.me/{handle}", headers={"User-Agent": "Mozilla/5.0"})
+        page = urllib.request.urlopen(req, timeout=20).read().decode("utf-8", "replace")
+        m = re.search(r'<meta property="og:image" content="([^"]+)"', page)
+        if m and "telesco.pe" in m.group(1):
+            img = urllib.request.urlopen(urllib.request.Request(m.group(1), headers={"User-Agent": "Mozilla/5.0"}), timeout=20).read()
+            if img[:3] == b"\xff\xd8\xff" and (not dst.exists() or dst.read_bytes() != img):
+                dst.parent.mkdir(exist_ok=True)
+                dst.write_bytes(img)
+    except Exception as e:  # noqa: BLE001
+        print(f"  avatar {handle}: {e}", file=sys.stderr)
+    return f"/kanaly/av/{handle}.jpg" if dst.exists() else f"/channels/{handle.replace('_', '-')}.jpg"
+
+
 def recent_posts(handle, n=6):
     try:
         req = urllib.request.Request(f"https://t.me/s/{handle}", headers={"User-Agent": "Mozilla/5.0"})
@@ -262,9 +279,16 @@ def build(slug):
     base = (HERE / "base.css").read_text()
     headc = (HERE / "headcommon.html").read_text()
     theme = (HERE / "theme.js").read_text()
-    av = f"/channels/{h.replace('_', '-')}.jpg"
+    av = ch_avatar(h)
     rank = f'<span class="badge">{E(ch["rank"])}</span>' if ch.get("rank") else ""
-    d30 = f'<span class="up">+{fmt_int(st["d30"])}</span> за 30 днів' if st["d30"] > 0 else "за останні 30 днів"
+    sub_line = f'підписників · <span class="up">+{fmt_int(st["d30"])}</span> за 30 днів' if st["d30"] > 0 else "підписників"
+    since_n = st["since"][1]
+    if st["d30"] > 0:
+        grow_tile = f"<div><b>+{fmt_k(st['d30'])}</b><span>нових підписників за 30 днів</span></div>"
+    elif since_n > 0:
+        grow_tile = f"<div><b>+{fmt_k(since_n)}</b><span>нових підписників з {date.fromisoformat(st['since'][0]).strftime('%d.%m.%Y')}</span></div>"
+    else:
+        grow_tile = f"<div><b>{fmt_k(st['subs'])}</b><span>підписників</span></div>"
 
     doc = f"""<!DOCTYPE html><html lang="uk" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{E(title)}</title>
@@ -287,12 +311,12 @@ def build(slug):
   <div class="ch"><img src="{av}" alt="{E(name)}" width="72" height="72"><div><b>{E(name)}</b><span>@{E(h)}</span></div></div>
   {rank}
   <div class="big">{fmt_int(st['subs'])}</div>
-  <div class="sub">підписників · {d30}</div>
+  <div class="sub">{sub_line}</div>
   {sparkline(st['series'])}
  </div>
 </div>
 <div class="stats">
- <div><b>+{fmt_k(st['d30'])}</b><span>нових підписників за 30 днів</span></div>
+ {grow_tile}
  <div><b>~{fmt_k(st['reach'])}</b><span>переглядів одного поста</span></div>
  <div><b>{str(round(st['err'], 1)).replace('.', ',')}%</b><span>залученість (ERR)</span></div>
  <div><b>~{int(st['posts'])}</b><span>постів на добу</span></div>

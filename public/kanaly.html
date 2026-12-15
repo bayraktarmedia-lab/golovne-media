@@ -44,6 +44,28 @@ h1{font-size:clamp(30px,9vw,44px)}.lead{font-size:15px}.cta{border-radius:18px}
 .note{color:var(--muted);font-size:14px}
 .cta{margin-top:56px;padding:clamp(28px,4vw,48px);border-radius:24px;background:var(--accent);color:#fff}.cta .eyebrow{color:#fff}.cta .eyebrow:before{background:#fff}.cta h2{margin:12px 0 8px;font-weight:500;font-size:clamp(24px,3vw,44px);line-height:1.02;letter-spacing:-.03em}.cta p{margin:0;max-width:720px;opacity:.9;font-size:clamp(15px,1.2vw,18px)}.cta a.btn{display:inline-block;margin-top:18px;background:#fff;color:var(--accent);padding:12px 22px;border-radius:12px;font-weight:600;font-size:14px}.cta p a{text-decoration:underline}
 footer{max-width:1340px;margin:0 auto;padding:0 clamp(18px,4vw,72px) 48px;color:var(--muted);font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+</style><style id="logo-css">@media (max-width:400px){nav a[href="/"] span:last-child,nav a[href="#top"] span:last-child{font-size:14px!important}nav a[href="/"] img,nav a[href="#top"] img{width:26px!important;height:26px!important}nav a[href="/"],nav a[href="#top"]{gap:8px!important}}</style><style id="brand-css">
+@font-face{font-family:'Benzin';src:url('/assets/fonts/Benzin-Bold.woff2') format('woff2');font-weight:100 900;font-style:normal;font-display:swap}
+:root{--accent:#E30613;--canvas:#0D0D0F}
+:root[data-theme="light"]{--accent:#E30613;--canvas:#FFFFFF}
+h1,h2,h3,h4{font-family:'Benzin',sans-serif!important;text-transform:uppercase;font-style:normal!important;letter-spacing:0!important;line-height:1!important;font-weight:700!important}
+h1 em,h2 em,h1 span,h2 span{font-style:normal!important}
+.blogo{display:block;height:20px;width:auto}
+.blogo-d{display:none}[data-theme="dark"] .blogo-l{display:none}[data-theme="dark"] .blogo-d{display:block}
+@media (max-width:430px){.blogo{height:15px}}
+h1,h2,h3{overflow-wrap:normal;word-break:normal;hyphens:manual}
+main.wrap h1{font-size:clamp(24px,3.3vw,50px)!important}
+main.wrap h2,section.s h2,#formats h2{font-size:clamp(22px,2.9vw,40px)!important}
+.blogo{display:none}
+nav a[href="/"] span:last-child{display:inline!important}
+@media (max-width:400px){nav a[href="/"] span:last-child{font-size:14px!important}nav a[href="/"] img{width:26px!important;height:26px!important}}
+@media (max-width:560px){
+ h1{font-size:clamp(30px,10.5vw,46px)!important}
+ main.wrap h1{font-size:clamp(20px,6.4vw,34px)!important}
+ main.wrap h2,section.s h2,#formats h2{font-size:clamp(17px,5.3vw,26px)!important}
+ h2{font-size:clamp(19px,5.9vw,28px)!important}
+ h3{font-size:clamp(16px,4.8vw,22px)!important}
+}
 </style><style id="chnav-css">
 .chdd{position:relative;display:inline-flex}
 .chdd>a::after{content:"";display:inline-block;width:6px;height:6px;margin-left:7px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateY(-3px) rotate(45deg);opacity:.6}
@@ -57,27 +79,11 @@ footer{max-width:1340px;margin:0 auto;padding:0 clamp(18px,4vw,72px) 48px;color:
 .chfoot h2{font-family:'Onest',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600;margin:0 0 16px}
 .chfoot ul{list-style:none;margin:0;padding:0;columns:5 180px;column-gap:24px}
 .chfoot li{margin:0 0 9px;font-size:14px;break-inside:avoid}.chfoot a{color:var(--ink)}.chfoot a:hover{color:var(--accent)}
-</style><style id="brand-css">
-@font-face{font-family:'Benzin';src:url('/assets/fonts/Benzin-Bold.woff2') format('woff2');font-weight:100 900;font-style:normal;font-display:swap}
-:root{--accent:#E30613;--canvas:#0D0D0F}
-:root[data-theme="light"]{--accent:#E30613;--canvas:#FFFFFF}
-h1,h2,h3,h4{font-family:'Benzin',sans-serif!important;text-transform:uppercase;font-style:normal!important;letter-spacing:0!important;line-height:1!important;font-weight:700!important}
-h1 em,h2 em,h1 span,h2 span{font-style:normal!important}
-.blogo{display:block;height:20px;width:auto}
-.blogo-d{display:none}[data-theme="dark"] .blogo-l{display:none}[data-theme="dark"] .blogo-d{display:block}
-@media (max-width:430px){.blogo{height:15px}}
-h1,h2,h3{overflow-wrap:break-word}
-@media (max-width:560px){
- h1{font-size:clamp(30px,10.5vw,46px)!important}
- main.wrap h1{font-size:clamp(22px,6.6vw,34px)!important}
- h2{font-size:clamp(19px,5.9vw,28px)!important}
- h3{font-size:clamp(16px,4.8vw,22px)!important}
-}
 </style></head><body>
 <nav style="position: sticky; top: 0px; z-index: 60; background: color-mix(in srgb,var(--canvas) 58%,transparent); backdrop-filter: blur(22px) saturate(180%); border-bottom: 1px solid rgba(255, 255, 255, 0.1); box-shadow: rgba(0, 0, 0, 0.18) 0px 8px 30px, rgba(255, 255, 255, 0.1) 0px 1px 0px inset;">
   <div style="max-width: 1340px; margin: 0px auto; padding: 13px clamp(18px, 4vw, 72px); display: flex; align-items: center; justify-content: space-between; gap: 20px;">
     <a href="/" style="display: flex; align-items: center; gap: 11px;">
-      <img class="blogo blogo-l" src="/assets/brand/logo-oneline-red-ink.svg" alt="Головне Медіа" width="251" height="20"><img class="blogo blogo-d" src="/assets/brand/logo-oneline-red-white.svg" alt="" width="251" height="20">
+      <img src="/assets/logo.png" alt="Головне Медіа" style="width:31px;height:31px;flex:0 0 auto;object-fit:contain"><span style="font-weight:800;font-style:italic;font-size:18px;letter-spacing:-.01em;white-space:nowrap">ГОЛОВНЕ МЕДІА</span>
     </a>
     <div style="display: flex; align-items: center; gap: clamp(14px, 2.2vw, 30px);">
       <div class="nav-links" style="display: flex; gap: 22px; font-size: 14px; color: var(--muted); font-weight: 500;">

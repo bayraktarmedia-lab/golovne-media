@@ -21,17 +21,34 @@ h1 em,h2 em,h1 span,h2 span{font-style:normal!important}
 .blogo{display:block;height:20px;width:auto}
 .blogo-d{display:none}[data-theme="dark"] .blogo-l{display:none}[data-theme="dark"] .blogo-d{display:block}
 @media (max-width:430px){.blogo{height:15px}}
-h1,h2,h3{overflow-wrap:break-word}
+h1,h2,h3{overflow-wrap:normal;word-break:normal;hyphens:manual}
+main.wrap h1{font-size:clamp(24px,3.3vw,50px)!important}
+main.wrap h2,section.s h2,#formats h2{font-size:clamp(22px,2.9vw,40px)!important}
+.blogo{display:none}
+nav a[href="/"] span:last-child{display:inline!important}
+@media (max-width:400px){nav a[href="/"] span:last-child{font-size:14px!important}nav a[href="/"] img{width:26px!important;height:26px!important}}
 @media (max-width:560px){
  h1{font-size:clamp(30px,10.5vw,46px)!important}
- main.wrap h1{font-size:clamp(22px,6.6vw,34px)!important}
+ main.wrap h1{font-size:clamp(20px,6.4vw,34px)!important}
+ main.wrap h2,section.s h2,#formats h2{font-size:clamp(17px,5.3vw,26px)!important}
  h2{font-size:clamp(19px,5.9vw,28px)!important}
  h3{font-size:clamp(16px,4.8vw,22px)!important}
 }
 """
 
-LOGO = ('<img class="blogo blogo-l" src="/assets/brand/logo-oneline-red-ink.svg" alt="Головне Медіа" width="251" height="20">'
-        '<img class="blogo blogo-d" src="/assets/brand/logo-oneline-red-white.svg" alt="" width="251" height="20">')
+# Лого в шапці/футері: знак + «ГОЛОВНЕ МЕДІА» (Льоша 15.12: рядкове лого з брендбука не подобається, «медіакіт» прибрати)
+LOGO = ('<img src="/assets/logo.png" alt="Головне Медіа" style="width:31px;height:31px;flex:0 0 auto;object-fit:contain">'
+        '<span style="font-weight:800;font-style:italic;font-size:18px;letter-spacing:-.01em;white-space:nowrap">ГОЛОВНЕ МЕДІА</span>')
+_OLD_LOGO = ('<img class="blogo blogo-l" src="/assets/brand/logo-oneline-red-ink.svg" alt="Головне Медіа" width="251" height="20">'
+             '<img class="blogo blogo-d" src="/assets/brand/logo-oneline-red-white.svg" alt="" width="251" height="20">')
+
+
+def logo_only(s: str) -> str:
+    """Лише заміна лого (для головної, яку лишаємо в старому стилі)."""
+    s = s.replace(_OLD_LOGO, LOGO)
+    s = re.sub(r'<style id="logo-css">.*?</style>', "", s, flags=re.S)
+    s = s.replace("</head>", '<style id="logo-css">@media (max-width:400px){nav a[href="/"] span:last-child,nav a[href="#top"] span:last-child{font-size:14px!important}nav a[href="/"] img,nav a[href="#top"] img{width:26px!important;height:26px!important}nav a[href="/"],nav a[href="#top"]{gap:8px!important}}</style></head>', 1)
+    return re.sub(r'<img[^>]*src="/assets/logo\.png"[^>]*>\s*<span[^>]*>ГОЛОВНЕ</span>(\s*<span[^>]*>медіакіт</span>)?', LOGO, s)
 
 
 def apply(s: str) -> str:
@@ -45,7 +62,7 @@ def apply(s: str) -> str:
     s = re.sub(r"rgb\(245,\s*48,\s*46\)", "rgb(227, 6, 19)", s)
     s = s.replace("#0B0B0D", INK)
     # лого: знак + «ГОЛОВНЕ» (+ «медіакіт») → офіційне рядкове лого
-    s = re.sub(r'<img[^>]*src="/assets/logo\.png"[^>]*>\s*<span[^>]*>ГОЛОВНЕ</span>(\s*<span[^>]*>медіакіт</span>)?', LOGO, s)
+    s = logo_only(s)
     # плаваючий знак у герої — об'ємна версія з брендбука
     s = re.sub(r'(<img[^>]*class="hero-float-logo"[^>]*src=")/assets/logo\.png"', r'\1/assets/brand/mark-3d.svg"', s)
     s = s.replace('<link rel="icon" type="image/png" href="/assets/logo.png">', '<link rel="icon" type="image/svg+xml" href="/assets/brand/mark-red.svg">')

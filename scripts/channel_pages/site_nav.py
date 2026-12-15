@@ -82,6 +82,9 @@ def link_home_cards():
     s = p.read_text()
     for slug, ch in CHANNELS.items():
         s = s.replace(f'href="https://t.me/{ch["handle"]}" target="_blank" class="scp2"', f'href="/kanaly/{slug}" class="scp2"')
+        # аватарка картки = поточна з Telegram (build.py кладе в /kanaly/av/)
+        if (PUB / "kanaly" / "av" / f"{ch['handle']}.jpg").exists():
+            s = re.sub(rf'(href="/kanaly/{slug}" class="scp2".{{0,900}}?<img[^>]*?src=")[^"]+"', rf'\g<1>/kanaly/av/{ch["handle"]}.jpg"', s, count=1, flags=re.S)
     p.write_text(s)
 
 
