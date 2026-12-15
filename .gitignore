@@ -5,3 +5,4 @@ _serve/
 _serve_v1/
 _*.py
 *.bak.*
+scripts/update_channel_pages.log
