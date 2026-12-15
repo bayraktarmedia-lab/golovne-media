@@ -9,6 +9,7 @@ const nextConfig = {
         { source: '/', destination: '/home.html' },
         { source: '/kanaly', destination: '/kanaly.html' },
         { source: '/kanaly/', destination: '/kanaly.html' },
+        { source: '/kanaly/:slug', destination: '/kanaly/:slug.html' },
       ],
     }
   },
@@ -18,6 +19,7 @@ const nextConfig = {
       { source: '/home.html', headers: [{ key: 'Cache-Control', value: 'public, max-age=0, must-revalidate' }] },
       { source: '/kanaly', headers: [{ key: 'Cache-Control', value: 'public, max-age=0, must-revalidate' }] },
       { source: '/kanaly/', headers: [{ key: 'Cache-Control', value: 'public, max-age=0, must-revalidate' }] },
+      { source: '/kanaly/:slug', headers: [{ key: 'Cache-Control', value: 'public, max-age=0, must-revalidate' }] },
     ]
   },
 }

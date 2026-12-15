@@ -1,0 +1,2 @@
+<script>(function(){var root=document.documentElement;function paint(){var t=root.getAttribute('data-theme')||'light';var bs=document.querySelectorAll('#themeToggle button');for(var i=0;i<bs.length;i++){var b=bs[i];var on=b.getAttribute('data-theme-set')===t;b.style.background=on?'var(--accent)':'transparent';b.style.color=on?'#fff':'var(--muted)';}}
+document.addEventListener('click',function(e){var b=e.target.closest?e.target.closest('#themeToggle button'):null;if(!b)return;root.setAttribute('data-theme',b.getAttribute('data-theme-set'));paint();});paint();})();</script>
