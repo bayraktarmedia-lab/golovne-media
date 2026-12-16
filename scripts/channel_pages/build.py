@@ -51,7 +51,8 @@ def stats(handle):
     return {
         "date": d_now, "subs": subs,
         "reach": statistics.mean(r[2] for r in last7 if r[2]),
-        "err": statistics.mean(r[4] for r in last7 if r[4]),
+        # ERR від середнього охоплення (Льоша 16.12): узгоджено з плиткою «переглядів одного поста»
+        "err": statistics.mean(r[2] / r[1] * 100 for r in last7 if r[2] and r[1]),
         "posts": statistics.median(r[3] for r in last7 if r[3]),
         "d30": subs - base30,
         "since": (rows[0][0], subs - rows[0][1]),
