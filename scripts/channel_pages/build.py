@@ -15,7 +15,7 @@ DB = "/root/golovne-stats/stats.db"
 sys.path.insert(0, str(HERE))
 from channels import CHANNELS, NETWORK, REVIEWS  # noqa: E402
 from geo import GEO  # noqa: E402
-from site_nav import NAV_CSS, dropdown_html, footer_html  # noqa: E402
+from site_nav import ADS_URL, NAV_CSS, dropdown_html, footer_html, home_footer  # noqa: E402
 sys.path.insert(0, str(HERE.parent))
 import brand  # noqa: E402
 
@@ -197,7 +197,7 @@ a:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-of
 .examples{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.hero .btns .btn{flex:1 1 100%;justify-content:center}.examples .ph{font-size:11px;padding:8px}
 .stick{display:flex;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:70;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--canvas) 82%,transparent);backdrop-filter:blur(18px);border-top:1px solid var(--hairline)}
 .stick a{flex:1;justify-content:center;padding:13px 10px;font-size:14px}
-footer{padding-bottom:96px}
+footer.hfoot{padding-bottom:84px!important}
 }
 .logos-wrap{margin-top:clamp(28px,3vw,44px)}
 #logos-strip .lrow{display:flex;width:max-content;align-items:center;animation:marq 55s linear infinite}
@@ -218,7 +218,7 @@ def build(slug):
     st = stats(h)
     posts = recent_posts(h)
     tg = f"https://t.me/{h}"
-    ads = "https://t.me/golovne_ads"
+    ads = ADS_URL
     upd = date.fromisoformat(st["date"]).strftime("%d.%m.%Y")
     since_d = date.fromisoformat(st["since"][0]).strftime("%d.%m.%Y")
     url = f"{SITE}/kanaly/{slug}"
@@ -369,7 +369,7 @@ def build(slug):
 </main>
 <div class="stick"><a class="btn btn-main" href="{tg}" target="_blank" rel="noopener">Підписатися</a><a class="btn btn-ghost" href="{ads}" target="_blank" rel="noopener">Реклама</a></div>
 {footer_html()}
-<footer><span>© Головне медіа</span><span><a href="/">golovne.media</a> · <a href="/kanaly">Канали</a> · <a href="{ads}">@golovne_ads</a></span></footer>
+{home_footer()}
 {theme}
 </body></html>"""
     # кнопка .btn у .cta має власний стиль з base.css (білий фон) — прибираємо конфлікт з нашим .btn

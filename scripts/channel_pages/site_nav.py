@@ -25,8 +25,29 @@ NAV_CSS = """
 .chfoot{max-width:1340px;margin:0 auto;padding:clamp(32px,4vw,56px) clamp(18px,4vw,72px) 0}
 .chfoot h2{font-family:'Onest',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600;margin:0 0 16px}
 .chfoot ul{list-style:none;margin:0;padding:0;columns:5 180px;column-gap:24px}
+footer.hfoot{max-width:none;margin:0;padding:0;display:block;color:var(--ink);font-size:inherit}
+footer.hfoot .scp4:hover{color:var(--accent)!important}
 .chfoot li{margin:0 0 9px;font-size:14px;break-inside:avoid}.chfoot a{color:var(--ink)}.chfoot a:hover{color:var(--accent)}
 """
+
+
+# Трекінгове посилання на менеджера (Льоша 16.12): статистика переходів замість голого t.me/golovne_ads
+ADS_URL = "https://t.me/m/CK2jFuLEYjJi"
+
+
+def swap_ads(s):
+    return s.replace("https://t.me/golovne_ads", ADS_URL)
+
+
+def home_footer():
+    """Футер головної для решти сторінок: якорі ведуть на головну."""
+    h = (PUB / "home.html").read_text()
+    i = h.rfind("<footer")
+    f = h[i:h.find("</footer>", i) + 9]
+    f = re.sub(r' data-dc-tpl="\d+"', "", f)
+    f = f.replace('href="#top"', 'href="/"')
+    f = re.sub(r'href="#([\w-]+)"', r'href="/#\1"', f)
+    return swap_ads(f.replace("<footer ", '<footer class="hfoot" ', 1))
 
 
 def _links(cls=""):
@@ -60,7 +81,10 @@ def patch(path):
     s = s[:m.start()] + dropdown_html(m.group(1)) + s[m.end():]
     # блок каналів перед футером
     i = s.rfind("<footer")
+    if path.name != "home.html":  # футер як на головній
+        s = s[:i] + home_footer() + s[s.find("</footer>", i) + 9:]
     s = s[:i] + footer_html() + s[i:]
+    s = swap_ads(s)
     s = s.replace("</head>", f'<style id="chnav-css">{NAV_CSS}</style></head>', 1)
     path.write_text(s)
     print("patched", path.name)

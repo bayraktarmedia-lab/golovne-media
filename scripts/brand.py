@@ -25,6 +25,7 @@ h1,h2,h3{overflow-wrap:normal;word-break:normal;hyphens:manual}
 main.wrap h1{font-size:clamp(24px,3.3vw,50px)!important}
 main.wrap h2,section.s h2,#formats h2{font-size:clamp(22px,2.9vw,40px)!important}
 .blogo{display:none}
+.chfoot h2{font-family:'Onest',sans-serif!important;font-size:12px!important;letter-spacing:.14em!important;font-weight:600!important;line-height:1.4!important}
 nav a[href="/"] span:last-child{display:inline!important}
 @media (max-width:400px){nav a[href="/"] span:last-child{font-size:14px!important}nav a[href="/"] img{width:26px!important;height:26px!important}}
 @media (max-width:560px){
