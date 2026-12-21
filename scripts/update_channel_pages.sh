@@ -7,7 +7,8 @@ cd /root/golovne-media-work
 exec 9>/tmp/golovne_channel_pages.lock
 flock -n 9 || { echo "$(date -u +%F_%T) вже працює"; exit 0; }
 
-git pull --quiet --rebase origin main
+export PYTHONDONTWRITEBYTECODE=1
+git pull --quiet --rebase --autostash origin main
 python3 scripts/channel_pages/build.py >/dev/null
 python3 - <<'EOF'
 # lastmod у sitemap для сторінок каналів = сьогодні
