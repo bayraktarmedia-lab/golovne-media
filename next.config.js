@@ -10,6 +10,7 @@ const nextConfig = {
         { source: '/kanaly', destination: '/kanaly.html' },
         { source: '/kanaly/', destination: '/kanaly.html' },
         { source: '/kanaly/:slug', destination: '/kanaly/:slug.html' },
+        { source: '/privacy', destination: '/privacy.html' },
       ],
     }
   },
